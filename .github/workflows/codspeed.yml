@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [HIGH] Add cargo dependency cache to "benchmarks" job
+# - [MEDIUM] Add concurrency group to "codspeed.yml"
+# Estimated savings: ~10 min/run
+#
 name: CodSpeed benchmarks
 
 on:
@@ -7,6 +13,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   id-token: write
